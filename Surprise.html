@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 16 Varuuu! 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary-pink: #f472b6;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', Georgia, serif;
+            letter-spacing: -2px;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f472b6 0%, #c026d3 50%, #7e22ce 100%);
+        }
+
+        .section-bg {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .balloon {
+            width: 72px;
+            height: 95px;
+            border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 
+                inset -12px -8px 15px rgba(255,255,255,0.45),
+                inset 8px 8px 12px rgba(0,0,0,0.15),
+                0 15px 25px rgba(0,0,0,0.25);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), 
+                       opacity 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 45px;
+            flex-shrink: 0;
+        }
+        
+        .balloon:hover {
+            transform: scale(1.08) translateY(-8px);
+        }
+        
+        .balloon .string {
+            position: absolute;
+            bottom: -42px;
+            left: 50%;
+            width: 2.5px;
+            height: 42px;
+            background: linear-gradient(#64748b, #475569);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .balloon .knot {
+            position: absolute;
+            bottom: -38px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #475569;
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        .popped {
+            transform: scale(0.05) !important;
+            opacity: 0 !important;
+        }
+
+        .cake-layer {
+            box-shadow: 
+                0 10px 15px -3px rgb(0 0 0 / 0.2),
+                inset 0 -8px 12px rgb(255 255 255 / 0.3),
+                inset 0 8px 12px rgb(255 255 255 / 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .candle {
+            position: relative;
+            width: 13px;
+            height: 52px;
+            z-index: 10;
+        }
+        
+        .candle-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #fde68a, #f5d76e, #fde68a);
+            border-radius: 4px;
+            box-shadow: 
+                inset 3px 0 4px rgba(255,255,255,0.7),
+                inset -2px 0 4px rgba(0,0,0,0.25),
+                0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 26px;
+            background: linear-gradient(to top, #f59e0b, #fbbf24, #fef08c, #fefce8);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 
+                0 0 12px #fbbf24,
+                0 0 24px #f59e0b,
+                0 0 36px #d97706;
+            animation: candle-flicker 700ms infinite alternate ease-in-out;
+            z-index: 20;
+        }
+        
+        .flame.extinguished {
+            opacity: 0;
+            animation: none;
+            box-shadow: none;
+        }
+
+        @keyframes candle-flicker {
+            0% { 
+                transform: translateX(-50%) scale(0.95); 
+                opacity: 0.92; 
+            }
+            100% { 
+                transform: translateX(-50%) scale(1.08); 
+                opacity: 1; 
+            }
+        }
+
+        .confetto {
+            position: fixed;
+            top: -15px;
+            z-index: 99999;
+            pointer-events: none;
+            animation: confetti-fall linear forwards;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(900deg);
+            }
+        }
+
+        .birthday-card {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .birthday-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .floating {
+            animation: float-gentle 3s ease-in-out infinite;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    <!-- Hero Section -->
+    <div class="hero-bg min-h-[100dvh] flex items-center justify-center relative">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 text-6xl opacity-20 floating" style="animation-delay: 0s;">🎈</div>
+            <div class="absolute top-32 right-16 text-5xl opacity-20 floating" style="animation-delay: 1.2s;">✨</div>
+            <div class="absolute bottom-24 left-20 text-4xl opacity-20 floating" style="animation-delay: 2.4s;">🎉</div>
+            <div class="absolute bottom-40 right-24 text-5xl opacity-20 floating" style="animation-delay: 0.7s;">💖</div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10 pt-12 pb-16">
+            <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-full mb-8 border border-white/30">
+                <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-semibold tracking-[3px] uppercase">Finally bachi badhi hogyi hai! ❤️</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl lg:text-[92px] font-black title-font leading-[0.9] tracking-tighter mb-4">
+                HAPPY 16th<br>VARUUUU!
+            </h1>
+            
+            <div class="flex items-center justify-center gap-x-4 mb-3">
+                <div class="h-px w-12 bg-white/40"></div>
+                <p class="text-4xl md:text-5xl font-bold text-white tracking-tight" id="friend-name">
+                    Vara ❤️✨
+                </p>
+                <div class="h-px w-12 bg-white/40"></div>
+            </div>
+            
+            <p class="text-2xl md:text-3xl text-white/90 font-light tracking-wide mb-10">
+                You light up every room you walk into! 💕
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="launchConfetti()" 
+                        class="group inline-flex items-center justify-center gap-x-3 bg-white text-zinc-900 font-bold text-lg px-9 py-4 rounded-2xl hover:bg-amber-100 active:scale-[0.985] transition-all shadow-xl hover:shadow-2xl">
+                    <i class="fa-solid fa-explosion text-xl group-active:rotate-12 transition-transform"></i>
+                    <span>Launch Confetti</span>
+                </button>
+                
+                <button onclick="blowOutCandles()" 
+                        class="group inline-flex items-center justify-center gap-x-3 bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-lg px-8 py-4 rounded-2xl backdrop-blur-md transition-all active:scale-[0.985]">
+                    <span id="candle-btn-text">Blow Out the Candles</span>
+                    <span class="text-2xl">🎂</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <div class="text-xs tracking-[2px] text-white/60 mb-1.5">SCROLL TO EXPLORE</div>
+            <i class="fa-solid fa-chevron-down text-white/60 animate-bounce"></i>
+        </div>
+    </div>
+
+    <!-- Cake Section -->
+    <div class="max-w-5xl mx-auto px-6 pt-16 pb-12">
+        <div class="text-center mb-10">
+            <div class="inline-block bg-gradient-to-r from-pink-500 to-violet-500 text-white text-sm font-bold tracking-[3px] px-6 py-1.5 rounded-full mb-4">MAKE A WISH</div>
+            <h2 class="text-5xl font-black tracking-tighter">Blow out the candles!</h2>
+            <p class="text-xl text-zinc-400 mt-2">Make your wish before they go out ✨</p>
+        </div>
+
+        <!-- The Cake -->
+        <div class="flex justify-center mb-8">
+            <div class="relative" id="cake-wrapper">
+                <div class="w-[310px] h-9 bg-gradient-to-br from-slate-300 to-slate-400 rounded-[50%] mx-auto shadow-[0_15px_30px_rgb(15,23,42,0.35),inset_0_6px_10px_rgb(255,255,255,0.6)]"></div>
+                
+                <div class="cake-layer w-[282px] h-[68px] bg-gradient-to-br from-amber-800 via-amber-900 to-yellow-950 mx-auto -mt-2 rounded-t-[14px] relative overflow-hidden border border-amber-950/60">
+                    <div class="absolute top-0 left-0 right-0 h-[18px] bg-gradient-to-r from-white/70 via-white/90 to-white/70"></div>
+                    <div class="absolute top-4 left-6 w-2.5 h-2.5 bg-red-400 rounded-full rotate-12"></div>
+                    <div class="absolute top-9 left-16 w-2 h-2 bg-sky-400 rounded-full"></div>
+                    <div class="absolute top-5 right-9 w-2 h-2 bg-emerald-400 rounded-full -rotate-45"></div>
+                    <div class="absolute top-10 right-20 w-1.5 h-1.5 bg-yellow-300 rounded-full"></div>
+                    <div class="absolute top-6 left-24 w-2 h-2 bg-pink-400 rounded-full"></div>
+                </div>
+                
+                <div class="cake-layer w-[238px] h-[58px] bg-gradient-to-br from-pink-500 via-rose-500 to-pink-600 mx-auto -mt-1.5 rounded-t-[12px] relative overflow-hidden border border-pink-700/60">
+                    <div class="absolute top-0 left-0 right-0 h-[15px] bg-gradient-to-r from-white/60 via-white/85 to-white/60"></div>
+                    <div class="absolute top-3 left-8 w-2 h-2 bg-white rounded-full"></div>
+                    <div class="absolute top-8 left-20 w-1.5 h-1.5 bg-yellow-300 rounded-full"></div>
+                    <div class="absolute top-4 right-7 w-2 h-2 bg-violet-400 rounded-full"></div>
+                    <div class="absolute top-9 right-18 w-2 h-2 bg-sky-300 rounded-full"></div>
+                </div>
+                
+                <div class="cake-layer w-[192px] h-[50px] bg-gradient-to-br from-yellow-200 via-amber-100 to-yellow-300 mx-auto -mt-1.5 rounded-t-[10px] relative overflow-hidden border border-yellow-400/70 shadow-inner">
+                    <div class="absolute top-0 left-0 right-0 h-[13px] bg-gradient-to-r from-white/80 via-white to-white/80"></div>
+                    <div class="absolute top-3 left-5 w-1.5 h-1.5 bg-rose-400 rounded-full"></div>
+                    <div class="absolute top-7 left-14 w-2 h-2 bg-teal-400 rounded-full"></div>
+                    <div class="absolute top-4 right-8 w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                    <div class="absolute top-8 right-14 w-2 h-2 bg-orange-400 rounded-full"></div>
+                </div>
+                
+                <div class="absolute -top-[58px] left-1/2 -translate-x-1/2 flex items-end gap-3.5 z-30" id="candles-container">
+                    <div class="candle" data-id="1"><div class="candle-body"></div><div class="flame" id="flame-1"></div></div>
+                    <div class="candle" data-id="2"><div class="candle-body"></div><div class="flame" id="flame-2"></div></div>
+                    <div class="candle" data-id="3"><div class="candle-body"></div><div class="flame" id="flame-3"></div></div>
+                    <div class="candle" data-id="4"><div class="candle-body"></div><div class="flame" id="flame-4"></div></div>
+                    <div class="candle" data-id="5"><div class="candle-body"></div><div class="flame" id="flame-5"></div></div>
+                </div>
+                
+                <div class="absolute -top-[22px] left-1/2 -translate-x-1/2 text-3xl z-40">🎂</div>
+            </div>
+        </div>
+        
+        <div class="flex justify-center">
+            <button onclick="blowOutCandles()" 
+                    class="inline-flex items-center gap-x-2.5 px-8 py-3.5 bg-zinc-900 hover:bg-zinc-800 active:bg-black transition-colors text-white font-semibold rounded-2xl text-base shadow-lg border border-white/10">
+                <span id="blow-btn-text">Blow out all the candles</span>
+                <i class="fa-solid fa-wind"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Balloons Section -->
+    <div class="bg-zinc-900 py-14">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-9">
+                <h2 class="text-5xl font-black tracking-tighter mb-2">Pop the balloons!</h2>
+                <p class="text-xl text-zinc-400">Click each one to make it burst 🎈</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-x-7 gap-y-3 max-w-[820px] mx-auto" id="balloons-container"></div>
+            
+            <div class="flex justify-center mt-8">
+                <button onclick="popAllBalloons()" 
+                        class="inline-flex items-center gap-x-3 px-7 py-3.5 bg-white/10 hover:bg-white/15 active:bg-white/5 border border-white/20 text-white font-semibold rounded-2xl transition-all text-base">
+                    <span>Pop All Balloons</span>
+                    <i class="fa-solid fa-bomb"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Special Message Section -->
+    <div class="max-w-3xl mx-auto px-6 py-16">
+        <div class="birthday-card bg-white rounded-3xl p-10 md:p-12 shadow-2xl border border-pink-100">
+            <div class="flex justify-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-violet-500 rounded-2xl flex items-center justify-center shadow-inner">
+                    <span class="text-5xl">💌</span>
+                </div>
+            </div>
+            
+            <h3 class="text-center text-4xl font-extrabold tracking-tighter text-zinc-900 mb-8">A Message Just For You</h3>
+            
+            <div id="birthday-message" class="text-zinc-700 text-[17px] leading-relaxed max-w-prose mx-auto space-y-6">
+                <p class="text-xl font-bold text-zinc-900">Happyyyyyyy 16 Varuuu ❤️❤️❤️❤️✨✨✨✨🎂🎉</p>
+                
+                <p>Finallyy bachi badhi hogyi hai ab toh! You light up every room you walk into and make even the most ordinary days feel like an adventure. Thank you for all the late night talks, the jokes, and for always being there no matter what. 💕</p>
+                
+                <p>Ik waise toh you are not interested for this year's bday of yours pr yr tu na meri tarah mat ban jayiyo aise Boring!! 😜</p>
+                
+                <p>I still remember the day when I replied to your story and that's how we started talking. It was the month of July and it has been exactly 2 years to us now! And interestingly, in these past 2 years hamara yeh 77th patch up hoga shayad 😂</p>
+                
+                <div class="bg-pink-50 border-l-4 border-pink-500 p-4 rounded-r-xl my-4">
+                    <p class="font-semibold text-pink-900">Yaar tu kitni pyaari hai yr mtlb kaise btau yr kuch toh baat hai aap mein... Yaar aap kahin Neodymium toh Nhii?? Coz I'm really getting attracted to youu nowadays!! 👀🧲</p>
+                    <p class="mt-2 text-zinc-700">Your eyes, your lips, everything's just so perfect it melts me down fr. Aise hee thodi fine shyt ka tag mila hai aapko 😜</p>
+                </div>
+
+                <p class="italic text-zinc-600">Ek toh na merko ek baar achi nhi lagi yr mtlb seriously... First u make me hungry at night and fir yr aap aate bhi nhi ho 😭. I had given u this name varuu and it will always stay w me.</p>
+                
+                <div class="pt-4 border-t border-zinc-200">
+                    <p class="font-bold text-zinc-950 mb-3">You always ask me na which song comes to my mind seeing u? Here it goes: 🎵</p>
+                    <div class="bg-zinc-50 p-4 rounded-xl font-medium text-zinc-800 text-center tracking-wide whitespace-pre-line leading-relaxed border border-zinc-100">
+                        Khuli aankhon se dekha woh
+                        Haseen khwab hai tu
+                        Dil mein jo utar jaaye woh
+                        Pyaari baat hai tu
+                        Tere naam ka nasha nasha hai
+                        Zubaan pe chhaa gayaa
+                        Iss bekhudi mein doobne se
+                        Main khud ko na rook sukeya
+                        
+                        Main hareya main dil hareya
+                        Ke hareya main dil hareya
+                        Lo hareya main dil hareya
+                        Main haara tujhpe
+                        Main haara tujhpe o…
+                    </div>
+                </div>
+                
+                <div class="pt-6 border-t border-zinc-200 flex flex-col items-center text-center">
+                    <p class="text-lg font-bold text-zinc-900">That's it for tonight girl. May u have best years ahead ❤️🫶</p>
+                    <p class="text-pink-600 font-extrabold text-xl mt-2 tracking-tight">Happy Birthday to the most amazing best friend anyone could ever ask for! 🎉</p>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-center text-xs text-zinc-500 mt-6 tracking-wider">This digital card was made with so much love just for you</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="border-t border-white/10 bg-zinc-950 py-8">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-y-4 text-sm">
+            <div class="flex items-center gap-x-2 text-white/70">
+                <i class="fa-solid fa-heart text-pink-500"></i> 
+                <span>Made especially for Varuuu</span>
+            </div>
+            
+            <button onclick="resetEverything()" 
+                    class="text-white/60 hover:text-white flex items-center gap-x-2 text-sm font-medium transition-colors">
+                <i class="fa-solid fa-redo"></i>
+                <span>Reset the fun</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#f472b6');
+        }
+        
+        function createBalloons() {
+            const container = document.getElementById('balloons-container');
+            container.innerHTML = '';
+            
+            const colors = [
+                { name: 'red',    bg: 'linear-gradient(#f87171, #dc2626)' },
+                { name: 'blue',   bg: 'linear-gradient(#60a5fa, #2563eb)' },
+                { name: 'green',  bg: 'linear-gradient(#4ade80, #16a34a)' },
+                { name: 'yellow', bg: 'linear-gradient(#facc15, #ca8a04)' },
+                { name: 'purple', bg: 'linear-gradient(#c084fc, #7c3aed)' },
+                { name: 'pink',   bg: 'linear-gradient(#f472b6, #db2777)' }
+            ];
+            
+            colors.forEach((color, index) => {
+                const balloon = document.createElement('div');
+                balloon.className = `balloon group`;
+                balloon.style.background = color.bg;
+                balloon.innerHTML = `<div class="string"></div><div class="knot"></div>`;
+                balloon.onclick = () => popBalloon(balloon);
+                balloon.style.animation = `float-gentle ${2.8 + Math.random() * 1.2}s ease-in-out infinite`;
+                balloon.style.animationDelay = `-${index * 0.35}s`;
+                container.appendChild(balloon);
+            });
+        }
+        
+        function popBalloon(balloonElement) {
+            if (balloonElement.classList.contains('popped')) return;
+            balloonElement.classList.add('popped');
+            createBurstEffect(balloonElement);
+            setTimeout(() => {
+                if (balloonElement && balloonElement.parentNode) {
+                    balloonElement.parentNode.removeChild(balloonElement);
+                }
+            }, 420);
+        }
+        
+        function createBurstEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const colors = ['#f87171', '#60a5fa', '#4ade80', '#facc15', '#c084fc', '#f472b6'];
+            
+            for (let i = 0; i < 9; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = `${centerX}px`;
+                particle.style.top = `${centerY}px`;
+                particle.style.width = `${6 + Math.random() * 5}px`;
+                particle.style.height = particle.style.width;
+                particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                particle.style.backgroundColor = colors[i % colors.length];
+                particle.style.zIndex = '99999';
+                particle.style.pointerEvents = 'none';
+                particle.style.transition = `all ${0.55 + Math.random() * 0.35}s cubic-bezier(0.23, 1, 0.32, 1)`;
+                
+                document.body.appendChild(particle);
+                
+                const angle = (i / 9) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+                const distance = 45 + Math.random() * 55;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 25;
+                
+                requestAnimationFrame(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                    particle.style.opacity = '0';
+                });
+                
+                setTimeout(() => {
+                    if (particle.parentNode) particle.parentNode.removeChild(particle);
+                }, 950);
+            }
+        }
+        
+        function popAllBalloons() {
+            const balloons = document.querySelectorAll('#balloons-container .balloon:not(.popped)');
+            let delay = 0;
+            balloons.forEach((balloon) => {
+                setTimeout(() => {
+                    if (balloon && balloon.parentNode) popBalloon(balloon);
+                }, delay);
+                delay += 85;
+            });
+            setTimeout(() => launchConfetti(80), delay + 300);
+        }
+        
+        let confettiActive = false;
+        function launchConfetti(count = 160) {
+            if (confettiActive) return;
+            confettiActive = true;
+            const colors = ['#f472b6', '#c026d3', '#7e22ce', '#f59e0b', '#eab308', '#22c55e', '#3b82f6'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => createConfetto(colors), i * 1.8);
+            }
+            setTimeout(() => { confettiActive = false; }, count * 2 + 2500);
+        }
+        
+        function createConfetto(colors) {
+            const confetto = document.createElement('div');
+            confetto.className = 'confetto';
+            const size = 7 + Math.random() * 7;
+            confetto.style.width = `${size}px`;
+            confetto.style.height = `${size}px`;
+            if (Math.random() > 0.65) confetto.style.borderRadius = '50%';
+            
+            confetto.style.left = `${Math.random() * 100}vw`;
+            confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetto.style.opacity = (0.75 + Math.random() * 0.35).toString();
+            
+            const initialRotate = Math.random() * 360;
+            confetto.style.transform = `rotate(${initialRotate}deg)`;
+            const duration = 2.4 + Math.random() * 2.8;
+            confetto.style.animationDuration = `${duration}s`;
+            
+            const drift = (Math.random() - 0.5) * 180;
+            confetto.animate([
+                { transform: `rotate(${initialRotate}deg) translateX(0)` },
+                { transform: `rotate(${initialRotate + 720}deg) translateX(${drift}px)` }
+            ], { duration: duration * 1000, easing: 'linear' });
+            
+            document.body.appendChild(confetto);
+            setTimeout(() => { if (confetto.parentNode) confetto.parentNode.removeChild(confetto); }, duration * 1000 + 200);
+        }
+        
+        let candlesLit = true;
+        function blowOutCandles() {
+            const flames = document.querySelectorAll('.flame');
+            const btnText = document.getElementById('blow-btn-text');
+            const candleBtnText = document.getElementById('candle-btn-text');
+            
+            if (candlesLit) {
+                flames.forEach((flame, index) => {
+                    setTimeout(() => { flame.classList.add('extinguished'); }, index * 70);
+                });
+                candlesLit = false;
+                btnText.textContent = 'Relight the candles';
+                candleBtnText.textContent = 'Relight the candles';
+                showWishMessage();
+            } else {
+                flames.forEach(flame => flame.classList.remove('extinguished'));
+                candlesLit = true;
+                btnText.textContent = 'Blow out all the candles';
+                candleBtnText.textContent = 'Blow out the candles';
+            }
+        }
+        
+        function showWishMessage() {
+            const wishDiv = document.createElement('div');
+            wishDiv.className = `fixed bottom-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-white/20 text-white px-8 py-4 rounded-3xl shadow-2xl flex items-center gap-x-4 z-[999]`;
+            wishDiv.innerHTML = `
+                <div>
+                    <span class="font-bold text-lg">Make a wish, Varuuu! ✨</span>
+                    <span class="block text-xs text-white/70 -mt-0.5">Did you make it?</span>
+                </div>
+                <button onclick="this.parentElement.remove(); launchConfetti(60);" 
+                        class="px-5 py-2 bg-white text-zinc-900 text-sm font-bold rounded-2xl active:scale-95 transition">
+                    I made my wish!
+                </button>
+            `;
+            document.body.appendChild(wishDiv);
+            setTimeout(() => { if (wishDiv.parentNode) wishDiv.parentNode.removeChild(wishDiv); }, 5200);
+        }
+        
+        function resetEverything() {
+            document.querySelectorAll('.flame').forEach(flame => flame.classList.remove('extinguished'));
+            candlesLit = true;
+            document.getElementById('blow-btn-text').textContent = 'Blow out all the candles';
+            document.getElementById('candle-btn-text').textContent = 'Blow out the candles';
+            createBalloons();
+            setTimeout(() => launchConfetti(45), 180);
+        }
+        
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                    e.preventDefault(); launchConfetti();
+                }
+                if (e.key.toLowerCase() === 'b') blowOutCandles();
+                if (e.key.toLowerCase() === 'p') popAllBalloons();
+            });
+        }
+        
+        window.onload = function() {
+            initializeTailwind();
+            createBalloons();
+            setupKeyboardShortcuts();
+            setTimeout(() => launchConfetti(55), 1400);
+            
+            const cake = document.getElementById('cake-wrapper');
+            if (cake) {
+                cake.style.cursor = 'pointer';
+                cake.addEventListener('click', () => {
+                    launchConfetti(35);
+                    cake.style.transition = 'transform 0.2s';
+                    cake.style.transform = 'scale(0.97)';
+                    setTimeout(() => { cake.style.transform = 'scale(1)'; }, 180);
+                });
+            }
+        };
+    </script>
+</body>
+</html>
